@@ -167,6 +167,32 @@ footer{color:var(--muted);font-size:13px}
 .tok.wrong{background:var(--bad-soft);outline:1px solid var(--bad)}
 .tok.miss{outline:2px dashed var(--ok)}
 #tpText .ru[hidden]{display:none}
+
+.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:700px){.pair{grid-template-columns:1fr;gap:4px}}
+.gapcard ol.hw-sent{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.gapcard ol.hw-sent li{display:grid;grid-template-columns:2em 1fr;gap:6px;align-items:baseline}
+.gapcard ol.hw-sent .n{color:var(--muted);font:500 12px var(--mono);text-align:right}
+.gapcard .hw-line{min-width:0;line-height:2.2}
+.gapcard .hw-inf{color:var(--muted);font-style:italic;white-space:nowrap}
+.gapcard input.blank{font:inherit;color:var(--ink);background:transparent;border:none;border-bottom:2px solid var(--line);padding:1px 4px;width:9.5em;max-width:100%;border-radius:0}
+.gapcard input.blank:focus{border-bottom-color:var(--cobalt);outline:none;background:var(--cobalt-soft)}
+.gapcard input.blank.ok{border-bottom-color:var(--ok);background:var(--ok-soft)}
+.gapcard input.blank.near{border-bottom-color:var(--warn);background:var(--warn-soft)}
+.gapcard input.blank.bad{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.gapcard select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.gapcard select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.gapcard .hfb{display:block;font-size:14px;line-height:1.4;margin-top:2px}
+.gapcard .hfb:empty{display:none}
+.gapcard .hfb.ok{color:var(--ok)} .gapcard .hfb.near{color:var(--warn)} .gapcard .hfb.bad{color:var(--bad)}
+.gapcard .hfb .ans{font-weight:700}
+.gapcard button.ghost{border-color:transparent;background:none;color:var(--cobalt);padding:2px 4px;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.tarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;resize:vertical}
+.xchk{display:flex;flex-wrap:wrap;gap:6px}
+.xchk span{font:500 12px/1 var(--body);padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.xchk span.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.watch{font:700 34px/1 var(--mono);font-variant-numeric:tabular-nums}
+.watch.over{color:var(--bad)}
 /* homework */
 .flash{display:grid;gap:8px;place-items:center;text-align:center;min-height:150px;padding:24px 16px;border-radius:12px;border:1px solid var(--line);background:var(--cobalt-soft);font:700 22px/1.3 var(--display);color:var(--ink);cursor:pointer;width:100%}
 .flash #vcBack{font:700 22px/1.3 var(--display);color:var(--cobalt)}
@@ -254,7 +280,7 @@ footer{color:var(--muted);font-size:13px}
   <div><h2>Gramática</h2><p class="lead">Правила из уроков с примерами из презентаций.</p></div>
 
   <article class="card" id="g-vida">
-    <span class="label">Aula 10</span>
+    <span class="label">Aula 13 · Aula 10</span>
     <h3>O conjuntivo na vida real</h3>
     <p class="ru" style="margin:0">Фразы из презентации: цитаты, поздравления и мемы. Часть из них написана на бразильском варианте (você, pra, seu dia), это отмечено.</p>
     <h3 style="font-size:16px">Frases</h3>
@@ -278,6 +304,11 @@ footer{color:var(--muted);font-size:13px}
     <div class="grid2">
       <div class="ex"><span class="pt">Às vezes, dá vontade de chegar em algumas pessoas e dizer assim: <b>Que</b> Deus te <b>guarde</b> e <b>esqueça</b> onde.</span><span class="ru">Иногда хочется подойти к некоторым людям и сказать: пусть Бог тебя спрячет и забудет куда.</span></div>
       <div class="ex"><span class="pt">Qual é a sua última vontade? <b>Que demos</b> todos as mãos.</span><span class="ru">Какое ваше последнее желание? Чтобы мы все взялись за руки. (шутка про электрический стул)</span></div>
+    </div>
+    <h3 style="font-size:16px">O Conjuntivo nos memes · Aula 13</h3>
+    <div class="grid2">
+      <div class="ex"><span class="pt">Eu <b>quero que</b> os homens <b>corram</b> atrás de mim!</span><span class="ru">Я хочу, чтобы мужчины за мной бегали! (джинн превращает её в футбольный мяч)</span></div>
+      <div class="ex"><span class="pt">Estás com quantos anos? Vinte! Mas se há 2 anos disseste o mesmo! <b>Para que vejas</b> que não sou daquelas que dizem uma coisa hoje e amanhã outra.</span><span class="ru">Сколько тебе лет? Двадцать! Но ты и два года назад говорила то же самое! Чтобы ты видел, что я не из тех, кто сегодня говорит одно, а завтра другое.</span></div>
     </div>
   </article>
 
@@ -495,6 +526,37 @@ footer{color:var(--muted);font-size:13px}
 <section data-view="pratica" hidden>
   <div><h2>Prática</h2><p class="lead">Упражнения из уроков в интерактивном виде.</p></div>
 
+  <article class="card gapcard" id="p-conto12">
+    <span class="label">Aula 12 · Aula 13 · Apanhado a dizer a verdade</span>
+    <h3>Exercícios sobre o conto</h3>
+    <p class="ru" style="margin:0">Три упражнения из презентации Aula 12. Ответы открываются только по кнопке. <a href="#hw-conto" style="color:var(--cobalt)">Текст рассказа</a></p>
+
+    <h3 style="font-size:17px">Exercício 1. O que te lembras da história?</h3>
+    <p class="ru" style="margin:0">Sem consultar o texto, responde às perguntas. Ответь без текста, потом сверься с цитатой из рассказа.</p>
+    <div id="k1"></div>
+
+    <h3 style="font-size:17px">Exercício 2. Completa as frases com as palavras e expressões do quizlet.</h3>
+    <p class="ru" style="margin:0">Faz as alterações necessárias. Ставь слова в нужную форму.</p>
+    <ol class="hw-sent" id="k2"></ol>
+    <div class="row"><button class="primary" data-gcheck="k2">Проверить</button><span class="score" id="k2Score"></span></div>
+
+    <h3 style="font-size:17px">Exercício 3. Diz o mesmo por outras palavras.</h3>
+    <p class="ru" style="margin:0">Reescreve as frases, substituindo as expressões por palavras ou expressões que estudaste. На слайде заменяемая часть выделена жирным, здесь её не видно, поэтому ищи, что можно сказать словами из рассказа. Мои варианты открываются по кнопке, твой может быть другим и тоже верным.</p>
+    <div class="hw-example" style="background:var(--ochre-soft);border-radius:8px;padding:8px 12px;font-size:14px">Exemplo: O Pedro está sempre a contar mentiras e não consegue deixar de o fazer. → O Pedro é um <b>mentiroso compulsivo</b>.</div>
+    <div id="k3"></div>
+  </article>
+
+  <article class="card" id="p-detesta">
+    <span class="label">Aula 12</span>
+    <h3>O que é que ela detesta?</h3>
+    <p style="margin:0"><span class="pt" style="font-weight:400">Observa as imagens. O que é que a Fátima gosta que os amigos façam? E o que é que ela detesta que eles façam?</span><br><span class="ru">Картинок здесь нет, поэтому ситуации описаны словами. Составь фразу с выражением + Presente do Conjuntivo.</span></p>
+    <div class="grid2">
+      <div class="ex"><span class="label">+</span><span class="pt">ela adora / gosta que… · agrada-lhe que…</span></div>
+      <div class="ex"><span class="label">−</span><span class="pt">ela não gosta / detesta que… · aborrece-a / irrita-a que…</span></div>
+    </div>
+    <div id="dtList"></div>
+  </article>
+
   <article class="card" id="p-indconj10">
     <span class="label">Aula 10</span>
     <h3>Indicativo ou conjuntivo?</h3>
@@ -592,7 +654,7 @@ footer{color:var(--muted);font-size:13px}
   </article>
 
   <article class="card" id="p-falar">
-    <span class="label">Aula 7 · Aula 5 · Aula 4 · Aula 2</span>
+    <span class="label">Aula 12 · Aula 11 · Aula 7 · Aula 5 · Aula 4 · Aula 2</span>
     <h3>Para falar</h3>
     <p class="ru" style="margin:0">Устные задания с уроков.</p>
     <div id="speakList" style="display:grid;gap:12px"></div>
@@ -642,7 +704,54 @@ footer{color:var(--muted);font-size:13px}
 <!-- TPC -->
 <section data-view="tpc" id="tpc" hidden>
   <div><h2>Trabalho de casa</h2><p class="lead">Домашние задания по урокам, новые сверху. Ответы сохраняются в этом браузере.</p></div>
-  <div class="chips"><a class="chip" href="#hw-1911">К 19.11.2026</a><a class="chip" href="#hw-1711">К 17.11.2026</a><a class="chip" href="#hw-1211">К 12.11.2026</a><a class="chip" href="#hw-aula8">Aula 8 · extra</a><a class="chip" href="#hw-0311">К 03.11.2026</a><a class="chip" href="#hw-2910">К 29.10.2026</a><a class="chip" href="#hw-2710">К 27.10.2026</a><a class="chip" href="#hw-2210">К 22.10.2026</a></div>
+  <div class="chips"><a class="chip" href="#hw-0112">К 01.12.2026</a><a class="chip" href="#hw-2611">К 26.11.2026</a><a class="chip" href="#hw-1911">К 19.11.2026</a><a class="chip" href="#hw-1711">К 17.11.2026</a><a class="chip" href="#hw-1211">К 12.11.2026</a><a class="chip" href="#hw-aula8">Aula 8 · extra</a><a class="chip" href="#hw-0311">К 03.11.2026</a><a class="chip" href="#hw-2910">К 29.10.2026</a><a class="chip" href="#hw-2710">К 27.10.2026</a><a class="chip" href="#hw-2210">К 22.10.2026</a></div>
+
+<div class="hw-block" id="hw-0112">
+  <div class="hw-due"><span class="label">Задано на Aula 13 · 24.11</span><h3>К уроку 01.12.2026</h3><p class="ru" style="margin:0">Пересказ рассказа «Apanhado a dizer a verdade» от лица любого персонажа.</p></div>
+  <article class="card" id="hw-reconto">
+    <span class="label">Recontar o conto</span>
+    <h3>Conta a história como se fosses uma das personagens</h3>
+    <ul style="margin:0;padding-left:18px">
+      <li>от лица любого персонажа: Alcino, o pai (capitão Custódio da Gama), o farmacêutico…</li>
+      <li>используем по максимуму выражения из QUIZLET</li>
+      <li>длительность не более 3 минут</li>
+    </ul>
+    <div class="row"><label class="label" for="rcWho">Я рассказываю как</label><select id="rcWho"><option>o Alcino</option><option>o pai, capitão Custódio da Gama</option><option>o farmacêutico</option><option>outra personagem</option></select></div>
+    <textarea id="rcText" class="tarea" rows="10" lang="pt-PT" aria-label="Мой пересказ" placeholder="Eu chamo-me… / O meu filho… / Na minha farmácia…"></textarea>
+    <div class="row"><span class="score" id="rcCount"></span></div>
+    <span class="label">Выражения из рассказа, которые уже есть в тексте, подсвечиваются</span>
+    <div class="xchk" id="rcChk"></div>
+    <p class="ru" style="margin:0;font-size:13px">Список составлен по рассказу и упражнениям урока 12. Если в вашем QUIZLET другой набор, пришли его, и я заменю.</p>
+    <span class="label">Репетиция вслух · до 3:00</span>
+    <div class="row"><span class="watch" id="rcWatch">0:00</span><button class="primary" id="rcStart">Старт</button><button id="rcReset">Сброс</button></div>
+    <p class="ru" style="margin:0;font-size:13px">Текст и выбранный персонаж сохраняются в этом браузере.</p>
+  </article>
+</div>
+
+<div class="hw-block gapcard" id="hw-2611">
+  <div class="hw-due"><span class="label">Задано на Aula 13 · 24.11</span><h3>К уроку 26.11.2026</h3><p class="ru" style="margin:0">Tempos verbais, revisão: упражнения со страниц 3-5 презентации Aula 13. Ответы открываются только по кнопке «показать ответ».</p></div>
+  <div class="hw-bar">
+    <div class="hw-scores"><a class="hw-chip" id="chip-t1" href="#hw-t1">1 <b>0</b>/17</a><a class="hw-chip" id="chip-t2" href="#hw-t2">2 <b>0</b>/9</a><a class="hw-chip" id="chip-t3" href="#hw-t3">3 <b>0</b>/10</a></div>
+    <button class="primary" id="tCheckAll">Проверить всё</button><button id="tReset">Очистить</button>
+  </div>
+  <article class="card" id="hw-t1">
+    <span class="label">Tempos verbais · 1</span>
+    <h3>Completa as frases com os verbos entre parênteses na forma correta.</h3>
+    <p class="ru" style="margin:0">Подумай, какое время нужно: Pretérito Perfeito, Imperfeito, Presente, Pretérito Perfeito Composto, conjuntivo, infinitivo, imperativo.</p>
+    <ol class="hw-sent" id="t1"></ol>
+  </article>
+  <article class="card" id="hw-t2">
+    <span class="label">Tempos verbais · 2</span>
+    <h3>Complete as frases com o Presente do Conjuntivo ou o Infinitivo Pessoal.</h3>
+    <ol class="hw-sent" id="t2"></ol>
+  </article>
+  <article class="card" id="hw-t3">
+    <span class="label">Tempos verbais · 3</span>
+    <h3>Das seguintes frases, cinco contêm erros relacionados com o uso do tempo verbal. Identifique-os e corrija-os.</h3>
+    <p class="ru" style="margin:0">Для каждой фразы выбери: верно или ошибка. Если ошибка, напиши правильную форму глагола.</p>
+    <ol class="hw-sent" id="t3"></ol>
+  </article>
+</div>
 
 <div class="hw-block" id="hw-1911">
   <div class="hw-due"><span class="label">Задано на Aula 11 · 17.11</span><h3>К уроку 19.11.2026</h3><p class="ru" style="margin:0">Ler e traduzir o conto e fazer os exercícios depois do texto. Прочитать и перевести рассказ «Apanhado a dizer a verdade», сделать упражнения после текста.</p></div>
@@ -655,19 +764,19 @@ footer{color:var(--muted);font-size:13px}
     <span class="label">Conto · páginas 38-39</span>
     <h3>Apanhado a dizer a verdade</h3>
 <!--PRIVATE-START-->
-    <p class="ru" style="margin:0">Подчёркнутые слова с номерами объяснены в словарике учебника ниже.</p>
-    <div id="ctText" class="no-tr">
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>Ninguém deve dizer que nunca mentiu. Se o diz, é porque mente.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>Toda a gente já mentiu e há mentiras de vários tipos. Há as mentiras de cortesia, as mentiras de sobrevivência, as mentiras infantis e as <u>mentiras piedosas</u><sup>1</sup>. E há mentirosos de vários tipos. Os mentirosos <u>compulsivos</u><sup>2</sup>, os mentirosos talentosos e os mentirosos profissionais.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>Alcino Libório Custódio da Gama, filho de um capitão famoso, mentia. Toda a palavra que dizia era mentira. As histórias que contava eram <u>mirabolantes</u><sup>3</sup>. Numa véspera de Natal, viu a Virgem Maria na cozinha da casa a fazer <u>filhoses</u><sup>4</sup>. Num outro dia, partiu para um safari no Chade e entrou numa <u>gruta</u><sup>5</sup> muito funda, onde encontrou um reino pré-histórico de chineses <u>carecas</u><sup>6</sup>. Doutra vez, ficou fechado na biblioteca do pai durante uma semana e teve de comer várias páginas da Enciclopédia Universal:</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>– Tenho a sabedoria <u>entranhada</u><sup>7</sup>! – gabava-se ele.<br>Todos riam.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>Para o pai, homem <u>severo</u><sup>8</sup>, <u>rigoroso</u><sup>9</sup> e honesto, ouvir isto do filho era matá-lo. Tinha um <u>desgosto</u><sup>10</sup> no rapaz que nenhuma palavra podia descrever. Como também não era muito <u>dotado</u><sup>11</sup> de inteligência, dirigiu-se à farmácia da terra e perguntou se não havia um medicamento para matar o <u>vício</u><sup>12</sup> de mentir.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>– Temos, sim senhor! – respondeu <u>prontamente</u><sup>13</sup> o farmacêutico. – Basta tomar um <u>comprimido</u><sup>14</sup>, que nós próprios fazemos aqui na farmácia. Passe cá amanhã com o rapaz. Vou já tratar de preparar as ervas, os óleos e o <u>almofariz</u><sup>15</sup>.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>E assim foi. No dia seguinte, Alcino e o capitão Custódio da Gama estavam na farmácia à espera do comprimido milagroso.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>– Aqui tens. – disse o farmacêutico para o Alcino. – Engole-o com bastante água. Depois de o tomares, vais sentir-te muito leve: é o peso da mentira que te sai de cima. Depois, vais sentir-te muito fresco: é a tua mente a nascer de novo para a pureza da verdade. Por último, vais ver uma luz, que é a luz da Razão.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>O rapaz engoliu o comprimido. Silêncio.<br>– Então?! – perguntou o pai.</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>– Mas não sinto nada! – respondeu o Alcino, <u>indignado</u><sup>16</sup>. – Este comprimido não faz nada! – E <u>virando-se para</u><sup>17</sup> o farmacêutico: – Além disso, este comprimido sabia a <u>estrume</u><sup>18</sup>!</span></div></div>
-      <div class="line" style="grid-template-columns:1fr"><div class="tx"><span>– Já começas a falar verdade! – respondeu-lhe o farmacêutico.</span></div></div>
+    <p class="ru" style="margin:0">Слева оригинал, справа перевод (на телефоне перевод под абзацем). Подчёркнутые слова с номерами объяснены в словарике учебника ниже.</p>
+    <div id="ctText">
+      <div class="line pair"><span>Ninguém deve dizer que nunca mentiu. Se o diz, é porque mente.</span><span class="ru">Никто не должен говорить, что никогда не лгал. Если говорит, значит, лжёт.</span></div>
+      <div class="line pair"><span>Toda a gente já mentiu e há mentiras de vários tipos. Há as mentiras de cortesia, as mentiras de sobrevivência, as mentiras infantis e as <u>mentiras piedosas</u><sup>1</sup>. E há mentirosos de vários tipos. Os mentirosos <u>compulsivos</u><sup>2</sup>, os mentirosos talentosos e os mentirosos profissionais.</span><span class="ru">Все когда-нибудь лгали, и ложь бывает разная. Есть ложь из вежливости, ложь ради выживания, детская ложь и ложь во спасение. И лжецы бывают разные: патологические лжецы, талантливые лжецы и лжецы-профессионалы.</span></div>
+      <div class="line pair"><span>Alcino Libório Custódio da Gama, filho de um capitão famoso, mentia. Toda a palavra que dizia era mentira. As histórias que contava eram <u>mirabolantes</u><sup>3</sup>. Numa véspera de Natal, viu a Virgem Maria na cozinha da casa a fazer <u>filhoses</u><sup>4</sup>. Num outro dia, partiu para um safari no Chade e entrou numa <u>gruta</u><sup>5</sup> muito funda, onde encontrou um reino pré-histórico de chineses <u>carecas</u><sup>6</sup>. Doutra vez, ficou fechado na biblioteca do pai durante uma semana e teve de comer várias páginas da Enciclopédia Universal:</span><span class="ru">Алсину Либориу Кустодиу да Гама, сын знаменитого капитана, лгал. Каждое его слово было ложью. Истории, которые он рассказывал, были невероятными. Однажды в сочельник он увидел, как Дева Мария на кухне их дома жарит filhoses (рождественские пончики). В другой раз он отправился на сафари в Чад и зашёл в очень глубокую пещеру, где нашёл доисторическое царство лысых китайцев. А ещё как-то он неделю просидел запертым в отцовской библиотеке, и ему пришлось съесть несколько страниц «Всемирной энциклопедии»:</span></div>
+      <div class="line pair"><span>– Tenho a sabedoria <u>entranhada</u><sup>7</sup>! – gabava-se ele.<br>Todos riam.</span><span class="ru">«Мудрость у меня в крови!» хвастался он.<br>Все смеялись.</span></div>
+      <div class="line pair"><span>Para o pai, homem <u>severo</u><sup>8</sup>, <u>rigoroso</u><sup>9</sup> e honesto, ouvir isto do filho era matá-lo. Tinha um <u>desgosto</u><sup>10</sup> no rapaz que nenhuma palavra podia descrever. Como também não era muito <u>dotado</u><sup>11</sup> de inteligência, dirigiu-se à farmácia da terra e perguntou se não havia um medicamento para matar o <u>vício</u><sup>12</sup> de mentir.</span><span class="ru">Для отца, человека сурового, строгого и честного, слышать такое от сына было смерти подобно. Сын так его огорчал, что словами не описать. А поскольку и сам он умом особо не блистал, он пошёл в местную аптеку и спросил, нет ли лекарства, которое убило бы привычку лгать.</span></div>
+      <div class="line pair"><span>– Temos, sim senhor! – respondeu <u>prontamente</u><sup>13</sup> o farmacêutico. – Basta tomar um <u>comprimido</u><sup>14</sup>, que nós próprios fazemos aqui na farmácia. Passe cá amanhã com o rapaz. Vou já tratar de preparar as ervas, os óleos e o <u>almofariz</u><sup>15</sup>.</span><span class="ru">«Есть, сеньор!» тут же ответил аптекарь. «Достаточно принять одну таблетку, мы делаем их сами здесь, в аптеке. Зайдите завтра с мальчиком. Я прямо сейчас займусь травами, маслами и ступкой».</span></div>
+      <div class="line pair"><span>E assim foi. No dia seguinte, Alcino e o capitão Custódio da Gama estavam na farmácia à espera do comprimido milagroso.</span><span class="ru">Так и вышло. На следующий день Алсину и капитан Кустодиу да Гама были в аптеке и ждали чудодейственную таблетку.</span></div>
+      <div class="line pair"><span>– Aqui tens. – disse o farmacêutico para o Alcino. – Engole-o com bastante água. Depois de o tomares, vais sentir-te muito leve: é o peso da mentira que te sai de cima. Depois, vais sentir-te muito fresco: é a tua mente a nascer de novo para a pureza da verdade. Por último, vais ver uma luz, que é a luz da Razão.</span><span class="ru">«Держи», сказал аптекарь Алсину. «Проглоти её и запей как следует водой. Когда примешь, почувствуешь сильную лёгкость: это с тебя спадает груз лжи. Потом почувствуешь свежесть: это твой разум заново рождается для чистоты правды. И наконец ты увидишь свет, свет Разума».</span></div>
+      <div class="line pair"><span>O rapaz engoliu o comprimido. Silêncio.<br>– Então?! – perguntou o pai.</span><span class="ru">Мальчик проглотил таблетку. Тишина.<br>«Ну что?!» спросил отец.</span></div>
+      <div class="line pair"><span>– Mas não sinto nada! – respondeu o Alcino, <u>indignado</u><sup>16</sup>. – Este comprimido não faz nada! – E <u>virando-se para</u><sup>17</sup> o farmacêutico: – Além disso, este comprimido sabia a <u>estrume</u><sup>18</sup>!</span><span class="ru">«Да я ничего не чувствую!» возмущённо ответил Алсину. «Эта таблетка не действует!» И, повернувшись к аптекарю: «К тому же она на вкус как навоз!»</span></div>
+      <div class="line pair"><span>– Já começas a falar verdade! – respondeu-lhe o farmacêutico.</span><span class="ru">«Вот ты уже и начинаешь говорить правду!» ответил ему аптекарь.</span></div>
     </div>
 <!--PRIVATE-END-->
     <details><summary>Словарик из учебника (сноски 1-18)</summary>
@@ -1003,7 +1112,11 @@ const LESSONS=[
  {n:10,date:"12.11.2026",topics:[["Presente do Conjuntivo com verbos/expressões de desejo, ordem, dúvida, etc. (prática)","Практика: сослагательное после глаголов желания, приказа, сомнения","#g-desejo"],["O conjuntivo na vida real: frases, felicitações, memes","Conjuntivo в живых фразах и поздравлениях","#g-vida"]],
   tasks:[["TPC para 17.11: aprender o diálogo","#hw-1711"],["Indicativo ou conjuntivo?","#p-indconj10"],["Faça frases de acordo com as imagens","#p-imagens10"]]},
  {n:11,date:"17.11.2026",topics:[["Presente do Conjuntivo com verbos/expressões de desejo, ordem, dúvida, etc. (prática)","Практика: сослагательное после глаголов желания, приказа, сомнения","#g-desejo"],["Texto: Conhecer Portugal","Текст о Португалии: слушаем, читаем, ищем conjuntivo","#t-portugal"]],
-  tasks:[["TPC para 19.11: conto «Apanhado a dizer a verdade»","#hw-1911"],["Encontre verbos no conjuntivo","#t-portugal"],["O povo português: as minhas frases","#p-falar"]]}
+  tasks:[["TPC para 19.11: conto «Apanhado a dizer a verdade»","#hw-1911"],["Encontre verbos no conjuntivo","#t-portugal"],["O povo português: as minhas frases","#p-falar"]]},
+ {n:12,date:"19.11.2026",topics:[["Presente do Conjuntivo com verbos/expressões de desejo, ordem, dúvida, etc. (prática)","Практика: сослагательное после глаголов желания, сомнения, чувства","#p-detesta"],["Apanhado a dizer a verdade","Работа с рассказом","#p-conto12"]],
+  tasks:[["Os meus desejos para o Natal","#p-falar"],["O que é que ela detesta?","#p-detesta"],["Exercícios 1-3 sobre o conto","#p-conto12"]]},
+ {n:13,date:"24.11.2026",topics:[["Apanhado a dizer a verdade: trabalho com o vocabulário do conto","Лексика рассказа","#p-conto12"],["O Conjuntivo nos memes","Conjuntivo в мемах","#g-vida"],["Tempos verbais: revisão","Повторение времён","#hw-2611"]],
+  tasks:[["TPC para 26.11: tempos verbais, exercícios 1-3","#hw-2611"],["TPC para 01.12: recontar o conto","#hw-0112"]]}
 ];
 
 const EXPR=["É indispensável que","É importante que","Não é necessário que","É possível que","É essencial que","Não é fácil que","Não é provável que","É preciso que","É bom que","Acho importante que","Parece-me necessário que","Considero útil que"];
@@ -1111,6 +1224,7 @@ const SPEAK=[
  ["Aula 4","A secretária ideal","Какими качествами должна обладать идеальная секретарь или ассистент.","É indispensável que ela… · É importante que ela… · Não é necessário que ela… · Acho importante que ela… · Parece-me necessário que ela… · Considero útil que ela…"],
  ["Aula 5","Requisitos para o meu cargo","Требования к вашей текущей должности или к той, которую ищете. Только безличные фразы с Presente do Conjuntivo.","É indispensável que o candidato tenha… · É importante que saiba…"],
  ["Aula 5","O homem ideal","Опишите идеального мужчину через Presente do Conjuntivo и Infinitivo Pessoal.","É indispensável (que) ele… · Não é necessário (que) ele…"],
+ ["Aula 12","Os meus desejos para o Natal","Há sempre coisas que desejamos que aconteçam, há sempre vontades e projetos que precisam de tempo para se realizar. Faça uma lista de desejos que tem ainda para este ano. Составьте список желаний, которые ещё хотите успеть в этом году. Слово со слайда: previsível (предсказуемый).","Modelo: Espero que eu consiga aprender todas as receitas de bacalhau até ao fim do verão. · Desejo que… · Espero que… · Quero que… · Mas tenho dúvidas que…"],
  ["Aula 11","O povo português","Составьте несколько фраз о характере португальцев на основе своего опыта. Начните с мнения (indicativo), продолжите глаголом желания или чувства + Presente do Conjuntivo. Пример: Os portugueses gostam que os estrangeiros aprendam a língua deles. Eles querem que…","Na minha opinião / Eu acho que / Parece-me que os portugueses… · preferem que… · gostam que… · querem que… · desejam que… · receiam que…"],
  ["Aula 7","A minha casa ideal","Опишите свой идеальный дом безличными конструкциями: где нужен conjuntivo, где indicativo (é claro, é evidente), где можно инфинитив.","É indispensável que a casa… · É importante que… · É agradável que… · Não é necessário que ela… · Basta que… · Acho importante ela… · É claro que… · É evidente/óbvio que… · Parece-me necessário ela… · Considero útil que ela…"],
  ["Aula 5","Visita a Portugal","Минимум 6–7 советов тем, кто хочет посетить Португалию. Обе конструкции.","É preciso… · É bom que… · Acho importante que… · Não é preciso que…"]
@@ -1125,7 +1239,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 
 /* ===== routing ===== */
 const VIEWS=["aulas","gramatica","lexico","textos","pratica","tpc"];
-const ANCHORS={"t-portugal":"textos","hw-1911":"tpc","hw-conto":"tpc","hw-c1":"tpc","hw-c2":"tpc","hw-c3":"tpc","g-vida":"gramatica","p-indconj10":"pratica","p-imagens10":"pratica","hw-1711":"tpc","hw-decor":"tpc","p-quizlet":"pratica","p-verbos3":"pratica","g-desejo":"gramatica","hw-1211":"tpc","hw31":"tpc","hw32":"tpc","hw33":"tpc","p-frases":"pratica","hw-wtext":"tpc","hw-w1":"tpc","hw-w2":"tpc","hw-w3":"tpc","hw-w4":"tpc","hw-w5":"tpc","hw-aula8":"tpc","g-futuro":"gramatica","p-unir":"pratica","t-limpeza":"textos","p-traducao":"tpc","hw-0311":"tpc","hw-2910":"tpc","hw61":"tpc","hw62":"tpc","g-fatuais":"gramatica","hw-2710":"tpc","hw-2210":"tpc","hw11":"tpc","hw12":"tpc","hw13":"tpc","hw-p7":"tpc","g-conjuncoes":"gramatica","hw21":"tpc","hw22":"tpc","hw23":"tpc","g-impessoal":"gramatica","g-irregulares":"gramatica","g-infinitivo":"gramatica","t-entregas":"textos","p-completa":"pratica","p-conj":"pratica","p-inf":"pratica","p-reage":"pratica","p-perguntas":"pratica","p-falar":"pratica"};
+const ANCHORS={"p-conto12":"pratica","p-detesta":"pratica","hw-0112":"tpc","hw-reconto":"tpc","hw-2611":"tpc","hw-t1":"tpc","hw-t2":"tpc","hw-t3":"tpc","t-portugal":"textos","hw-1911":"tpc","hw-conto":"tpc","hw-c1":"tpc","hw-c2":"tpc","hw-c3":"tpc","g-vida":"gramatica","p-indconj10":"pratica","p-imagens10":"pratica","hw-1711":"tpc","hw-decor":"tpc","p-quizlet":"pratica","p-verbos3":"pratica","g-desejo":"gramatica","hw-1211":"tpc","hw31":"tpc","hw32":"tpc","hw33":"tpc","p-frases":"pratica","hw-wtext":"tpc","hw-w1":"tpc","hw-w2":"tpc","hw-w3":"tpc","hw-w4":"tpc","hw-w5":"tpc","hw-aula8":"tpc","g-futuro":"gramatica","p-unir":"pratica","t-limpeza":"textos","p-traducao":"tpc","hw-0311":"tpc","hw-2910":"tpc","hw61":"tpc","hw62":"tpc","g-fatuais":"gramatica","hw-2710":"tpc","hw-2210":"tpc","hw11":"tpc","hw12":"tpc","hw13":"tpc","hw-p7":"tpc","g-conjuncoes":"gramatica","hw21":"tpc","hw22":"tpc","hw23":"tpc","g-impessoal":"gramatica","g-irregulares":"gramatica","g-infinitivo":"gramatica","t-entregas":"textos","p-completa":"pratica","p-conj":"pratica","p-inf":"pratica","p-reage":"pratica","p-perguntas":"pratica","p-falar":"pratica"};
 function route(){
   const h=location.hash.slice(1);
   const view=VIEWS.includes(h)?h:(ANCHORS[h]||"aulas");
@@ -2092,6 +2206,139 @@ document.getElementById("cCheckAll").addEventListener("click",()=>all.forEach(ch
 let armed=false;const rb=document.getElementById("cReset");
 rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="Точно очистить?";setTimeout(()=>{armed=false;rb.textContent="Очистить"},3000);return}armed=false;rb.textContent="Очистить";all.forEach(i=>{i.value="";saved[i.id]="";chk(i)});store.set("conto11",{})});
 all.filter(i=>i.value.trim()).forEach(chk);sc();
+})();
+
+/* ===== generic gap engine (answers only on request) ===== */
+window.gapEngine=function(o){
+  const n2=s=>s.toLowerCase().replace(/[.,!?;:«»"]/g," ").replace(/\s+/g," ").trim();
+  const st=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const saved=store.get(o.key,{})||{};const all=[];
+  o.sets.forEach(set=>{const ol=document.getElementById(set.list);let b=0;
+    set.items.forEach((segs,k)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${set.labels?set.labels[k]:(k+1)+"."}</span>`;const line=document.createElement("div");line.className="hw-line";const fbs=[];
+      segs.forEach(sg=>{if(typeof sg==="string"){const sp=document.createElement("span");sp.innerHTML=sg;line.appendChild(sp);return}
+        const id=set.list+"-"+(b++);const i=document.createElement("input");i.type="text";i.id=id;i.className="blank";i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;i.lang="pt-PT";i.value=saved[id]||"";
+        if(sg.w)i.style.width=sg.w;i.dataset.ans=JSON.stringify(sg.a);i.dataset.set=set.list;i.setAttribute("aria-label",(k+1)+(sg.v?": "+sg.v:""));
+        i.addEventListener("input",()=>{saved[id]=i.value;store.set(o.key,saved);i.classList.remove("ok","near","bad");const f=document.getElementById(id+"-fb");f.className="hfb";f.innerHTML="";sc()});
+        i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk(i);const q=all.indexOf(i);if(all[q+1])all[q+1].focus()}});
+        i.addEventListener("blur",()=>{if(i.value.trim())chk(i)});
+        line.appendChild(i);if(sg.v){const h=document.createElement("span");h.className="hw-inf";h.textContent=` (${sg.v})`;line.appendChild(h)}
+        const f=document.createElement("span");f.className="hfb";f.id=id+"-fb";fbs.push(f);all.push(i);});
+      fbs.forEach(f=>line.appendChild(f));li.appendChild(line);ol.appendChild(li);});});
+  function chk(i){const v=n2(i.value),A=JSON.parse(i.dataset.ans),f=document.getElementById(i.id+"-fb");i.classList.remove("ok","near","bad");if(!v){f.className="hfb";f.innerHTML="";sc();return}
+    if(A.map(n2).includes(v)){i.classList.add("ok");f.className="hfb ok";f.innerHTML=""}
+    else if(A.map(x=>st(n2(x))).includes(st(v))){i.classList.add("near");f.className="hfb near";f.innerHTML="Почти: проверь ударение."}
+    else{i.classList.add("bad");f.className="hfb bad";f.innerHTML=`Не то, попробуй ещё раз. <button class="ghost" type="button" data-greveal="${i.id}">показать ответ</button>`}sc();}
+  function sc(){o.sets.forEach(set=>{if(!set.chip&&!set.score)return;const ins=all.filter(i=>i.dataset.set===set.list);const n=ins.filter(i=>i.classList.contains("ok")).length;
+    if(set.chip){const c=document.getElementById(set.chip);c.querySelector("b").textContent=n;c.classList.toggle("done",n===ins.length)}
+    if(set.score){const el=document.getElementById(set.score);el.textContent=ins.some(i=>i.value.trim())?n+" / "+ins.length:""}});if(o.onScore)o.onScore();}
+  document.getElementById(o.root).addEventListener("click",e=>{const g=e.target.closest("[data-greveal]");if(g){const i=document.getElementById(g.dataset.greveal),f=document.getElementById(i.id+"-fb");f.className="hfb near";f.innerHTML=`Ответ: <span class="ans">${esc(JSON.parse(i.dataset.ans).join(" / "))}</span>`;return}
+    const c=e.target.closest("[data-gcheck]");if(c)all.filter(i=>i.dataset.set===c.dataset.gcheck).forEach(chk)});
+  all.filter(i=>i.value.trim()).forEach(chk);sc();
+  return {all,check:()=>all.forEach(chk),reset:()=>{all.forEach(i=>{i.value="";saved[i.id]="";i.classList.remove("ok","near","bad");const f=document.getElementById(i.id+"-fb");f.className="hfb";f.innerHTML=""});store.set(o.key,{});sc()}};
+};
+
+/* ===== TPC 26.11: tempos verbais ===== */
+(function(){
+const g=(v,a,w)=>({v:v,a:Array.isArray(a)?a:[a],w:w});
+const T1=[
+ ["Há dois anos, a Sari e o Pedro ",g("casar-se","casaram-se"),", mas ",g("divorciar-se","divorciaram-se")," há pouco tempo. Todas as pessoas ",g("ficar","ficaram")," em choque, porque eles ",g("parecer","pareciam")," um casal muito feliz."],
+ ["É impossível que as pessoas ",g("querer","queiram")," trabalhar até aos 70 anos. Com tantas coisas interessantes para ",g("fazer","fazer"),", eu não ",g("conseguir","consigo")," compreender essa opção."],
+ ["Ultimamente, ",g("estar","tem estado")," mais calor durante o dia. Antigamente, nós só ",g("ligar","ligávamos")," o ar condicionado de manhã, mas agora ",g("ter","temos")," de o ligar todo o dia."],
+ ["Nós ",g("preferir","preferimos")," fazer o jantar em casa para ",g("poder","podermos")," falar mais à vontade, mas, desta vez, não ",g("conseguir","conseguimos"),", porque as obras na cozinha ainda não ",g("acabar","acabaram"),"."],
+ ["Serafim, ",g("pendurar, tu","pendura")," o casaco no cabide. Vá, não ",g("ser","sejas")," desarrumado."]];
+const T2=[
+ ["Apesar de ",g("ter","terem")," mais de 70 anos, os meus avós não param."],
+ ["Embora a rua deles ",g("ser","seja")," segura, eles preferem pôr o carro na garagem."],
+ ["Sem que o frigorífico ",g("ficar","fique")," vazio, não o vais poder limpar."],
+ ["É impossível nós ",g("ir","irmos")," ao centro comercial esta semana. Vamos sair mais tarde do trabalho todos os dias."],
+ ["Caso ",g("ouvir","ouças")," o álbum da Milhanas, diz-me se gostas."],
+ ["Sem ",g("levar","levarmos")," o carro ao mecânico, não podemos andar nele porque acendeu uma luz."],
+ ["No caso de a Rita ",g("passar","passar")," a música do Zeca Afonso na festa, as pessoas vão ficar emocionadas."],
+ ["Prefiro que tu ",g("ver","vejas")," o carro antes de eu o ",g("comprar","comprar"),"."]];
+const E=gapEngine({root:"hw-2611",key:"tpc2611",sets:[{list:"t1",items:T1,chip:"chip-t1"},{list:"t2",items:T2,chip:"chip-t2",labels:"abcdefgh".split("").map(x=>x+".")}],onScore:()=>window.sc3&&window.sc3()});
+/* ex 3 */
+const T3=[["O governo não crê que há pessoas descontentes com a sua atuação.","haja"],["Muitas pessoas pensam que é preferível trabalhar até aos 70 anos.",null],["Não penso que o aumento da reforma melhora a situação do país.","melhore"],["Não nos parece que a Matilde ainda vem.","venha"],["Há municípios que oferecem programas de turismo sénior.",null],["Não é evidente que esta decisão resolve o problema.","resolva"],["É óbvio que precisamos de mais tempo para terminar o trabalho.",null],["Embora gostam de trabalhar, os meus avós querem reformar-se cedo.","gostem"],["Caso vás à fotocopiadora, traz-me o documento que está lá.",null],["Sugiro que faças os trabalhos de casa para aprenderes mais depressa.",null]];
+const sv=store.get("tpc2611b",{})||{};const ol=document.getElementById("t3");
+const n2=s=>s.toLowerCase().replace(/[.,!?;:«»"]/g," ").replace(/\s+/g," ").trim();const st=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+ol.innerHTML=T3.map((t,k)=>`<li><span class="n">${"abcdefghij"[k]}.</span><div class="hw-line"><span>${esc(t[0])}</span><div class="row" style="margin-top:4px"><select id="t3s${k}" aria-label="${"abcdefghij"[k]}: верно или ошибка"><option value="">…</option><option value="ok">frase correta</option><option value="err">há erro</option></select><input type="text" class="blank" id="t3i${k}" placeholder="правильная форма" autocomplete="off" autocapitalize="off" spellcheck="false" lang="pt-PT" aria-label="Исправление ${"abcdefghij"[k]}" style="width:10em" hidden></div><span class="hfb" id="t3f${k}"></span></div></li>`).join("");
+const res3={};
+function chk3(k){const s=document.getElementById("t3s"+k),i=document.getElementById("t3i"+k),f=document.getElementById("t3f"+k),ans=T3[k][1];s.classList.remove("ok","bad");i.classList.remove("ok","near","bad");res3[k]=false;
+  if(!s.value){f.className="hfb";f.innerHTML="";return}
+  const okSel=(ans===null&&s.value==="ok")||(ans!==null&&s.value==="err");
+  if(!okSel){s.classList.add("bad");f.className="hfb bad";f.innerHTML=`Не то, подумай ещё. <button class="ghost" type="button" data-r3="${k}">показать ответ</button>`;return}
+  if(ans===null){s.classList.add("ok");f.className="hfb ok";f.innerHTML="";res3[k]=true;return}
+  s.classList.add("ok");const v=n2(i.value);
+  if(!v){f.className="hfb near";f.innerHTML="Да, здесь ошибка. Теперь напиши правильную форму.";return}
+  if(v===n2(ans)){i.classList.add("ok");f.className="hfb ok";f.innerHTML="";res3[k]=true}
+  else if(st(v)===st(ans)){i.classList.add("near");f.className="hfb near";f.innerHTML="Почти: проверь ударение."}
+  else{i.classList.add("bad");f.className="hfb bad";f.innerHTML=`Ошибка найдена верно, но форма другая. <button class="ghost" type="button" data-r3="${k}">показать ответ</button>`}}
+window.sc3=function(){const c=document.getElementById("chip-t3");if(!c)return;const n=Object.values(res3).filter(Boolean).length;c.querySelector("b").textContent=n;c.classList.toggle("done",n===10)};
+T3.forEach((t,k)=>{const s=document.getElementById("t3s"+k),i=document.getElementById("t3i"+k);s.value=sv["s"+k]||"";i.value=sv["i"+k]||"";i.hidden=s.value!=="err";
+  s.addEventListener("change",()=>{sv["s"+k]=s.value;store.set("tpc2611b",sv);i.hidden=s.value!=="err";chk3(k);sc3()});
+  i.addEventListener("input",()=>{sv["i"+k]=i.value;store.set("tpc2611b",sv);i.classList.remove("ok","near","bad");document.getElementById("t3f"+k).innerHTML=""});
+  i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk3(k);sc3()}});i.addEventListener("blur",()=>{if(i.value.trim()){chk3(k);sc3()}});
+  if(s.value)chk3(k);});
+ol.addEventListener("click",e=>{const g=e.target.closest("[data-r3]");if(!g)return;const k=+g.dataset.r3,f=document.getElementById("t3f"+k),a=T3[k][1];f.className="hfb near";f.innerHTML=a?`Ответ: ошибка, правильно <span class="ans">${esc(a)}</span>`:`Ответ: <span class="ans">frase correta</span>`});
+sc3();
+document.getElementById("tCheckAll").addEventListener("click",()=>{E.check();T3.forEach((t,k)=>chk3(k));sc3()});
+let armed=false;const rb=document.getElementById("tReset");
+rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="Точно очистить?";setTimeout(()=>{armed=false;rb.textContent="Очистить"},3000);return}armed=false;rb.textContent="Очистить";E.reset();T3.forEach((t,k)=>{const s=document.getElementById("t3s"+k),i=document.getElementById("t3i"+k);s.value="";i.value="";i.hidden=true;chk3(k)});store.set("tpc2611b",{});sc3()});
+})();
+
+/* ===== TPC 01.12: recontar o conto ===== */
+(function(){
+const X=[["mentira piedosa",/mentiras? piedosas?/],["mentiroso compulsivo",/mentiros[oa]s? compulsiv/],["mirabolante",/mirabolante/],["entranhado",/entranhad/],["severo",/\bsever[oa]s?\b/],["rigoroso",/rigoros/],["honesto",/honest/],["desgosto",/desgost/],["dotado de",/dotad[oa]/],["vício",/\bvicios?\b/],["gabar-se",/\bgab[a-z]*/],["à espera de",/a espera d/],["dirigir-se a",/\bdirig/],["prontamente",/prontamente/],["comprimido",/comprimido/],["almofariz",/almofariz/],["engolir",/\bengol|\bengul/],["indignado",/indignad/],["virar-se para",/\bvir(ar|ou|ei|ando|a)[ -](se|me)\b/],["saber a",/\bsab(ia|e|ia) a\b/],["estrume",/estrume/],["véspera de Natal",/vespera de natal/],["doutra vez",/doutra vez/],["além disso",/alem disso/],["por último",/por ultimo/]];
+const t=document.getElementById("rcText"),who=document.getElementById("rcWho"),chkBox=document.getElementById("rcChk"),cnt=document.getElementById("rcCount");
+chkBox.innerHTML=X.map((x,i)=>`<span id="rcx${i}">${esc(x[0])}</span>`).join("");
+const sv=store.get("reconto",{})||{};t.value=sv.text||"";if(sv.who)who.value=sv.who;
+function upd(){const raw=t.value;const v=raw.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");let n=0;
+  X.forEach((x,i)=>{const on=x[1].test(v);document.getElementById("rcx"+i).classList.toggle("on",on);if(on)n++});
+  const w=raw.trim()?raw.trim().split(/\s+/).length:0;cnt.textContent=`Слов: ${w} · выражений из списка: ${n} из ${X.length}`;}
+t.addEventListener("input",()=>{sv.text=t.value;store.set("reconto",sv);upd()});who.addEventListener("change",()=>{sv.who=who.value;store.set("reconto",sv)});upd();
+/* stopwatch */
+let t0=0,acc=0,run=false,tm=null;const W=document.getElementById("rcWatch"),B=document.getElementById("rcStart");
+const show=()=>{const ms=acc+(run?Date.now()-t0:0);const sec=Math.floor(ms/1000);W.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");W.classList.toggle("over",sec>180)};
+B.addEventListener("click",()=>{if(run){acc+=Date.now()-t0;run=false;clearInterval(tm);B.textContent="Старт"}else{t0=Date.now();run=true;tm=setInterval(show,250);B.textContent="Стоп"}show()});
+document.getElementById("rcReset").addEventListener("click",()=>{run=false;clearInterval(tm);acc=0;B.textContent="Старт";show()});
+})();
+
+/* ===== Aula 12: exercícios sobre o conto ===== */
+(function(){
+const Q=[["Como era o Alcino? Que hábito tinha?","«Alcino Libório Custódio da Gama, filho de um capitão famoso, mentia. Toda a palavra que dizia era mentira.»"],
+ ["Que histórias incríveis costumava contar?","«Numa véspera de Natal, viu a Virgem Maria na cozinha da casa a fazer filhoses. Num outro dia, partiu para um safari no Chade e entrou numa gruta muito funda, onde encontrou um reino pré-histórico de chineses carecas. Doutra vez, ficou fechado na biblioteca do pai durante uma semana e teve de comer várias páginas da Enciclopédia Universal.»"],
+ ["Como reagia o pai às mentiras do filho?","«Para o pai, homem severo, rigoroso e honesto, ouvir isto do filho era matá-lo. Tinha um desgosto no rapaz que nenhuma palavra podia descrever.»"],
+ ["Porque é que o Alcino foi à farmácia?","«…dirigiu-se à farmácia da terra e perguntou se não havia um medicamento para matar o vício de mentir.» «No dia seguinte, Alcino e o capitão Custódio da Gama estavam na farmácia à espera do comprimido milagroso.»"],
+ ["O que prometeu o farmacêutico?","«Depois de o tomares, vais sentir-te muito leve… Depois, vais sentir-te muito fresco… Por último, vais ver uma luz, que é a luz da Razão.»"],
+ ["O que aconteceu depois de o rapaz tomar o comprimido?","«O rapaz engoliu o comprimido. Silêncio. – Então?! – perguntou o pai. – Mas não sinto nada! – respondeu o Alcino, indignado.»"],
+ ["Porque é que a última frase do Alcino é engraçada?","«Além disso, este comprimido sabia a estrume!» «– Já começas a falar verdade! – respondeu-lhe o farmacêutico.» Подумай сама, почему это смешно."]];
+const sv=store.get("conto12",{})||{};
+document.getElementById("k1").innerHTML=Q.map((q,i)=>`<div class="q"><span class="pt">${i+1}. ${esc(q[0])}</span><textarea class="tarea" id="k1t${i}" rows="2" lang="pt-PT" aria-label="Ответ ${i+1}"></textarea><details><summary>Что сказано в тексте</summary><p style="margin:6px 0 0">${esc(q[1])}</p></details></div>`).join("");
+Q.forEach((q,i)=>{const t=document.getElementById("k1t"+i);t.value=sv["q"+i]||"";t.addEventListener("input",()=>{sv["q"+i]=t.value;store.set("conto12",sv)})});
+const g=(a,w)=>({a:Array.isArray(a)?a:[a],w:w||"10em"});
+const K2=[["O meu pai sempre foi muito ",g("severo"),": nunca aceitava desculpas quando fazíamos alguma coisa errada."],
+ ["A professora é bastante ",g("rigorosa")," na avaliação dos testes, mas trata todos os alunos de forma justa."],
+ ["Não gosto de pessoas que estão sempre a ",g(["gabar-se de","gabar-se do"],"9em")," aquilo que têm ou quanto ganham."],
+ ["Às vezes, uma ",g("mentira piedosa")," pode evitar que alguém fique magoado."],
+ ["Este bolo ",g("sabe a","6em")," laranja e canela. Está delicioso!"],
+ ["A Maria é uma pessoa muito ",g("honesta"),". Nunca mente, mesmo quando dizer a verdade é difícil."],
+ ["O João é ",g("dotado de")," uma inteligência extraordinária, mas não gosta de estudar."],
+ ["A minha avó teve um grande ",g("desgosto")," quando soube que a neta ia viver para o estrangeiro."],
+ ["Estou ",g(["à espera dos","à espera de"])," os resultados das análises há mais de uma semana."],
+ ["É necessário que ",g("engulas")," o comprimido com bastante água."],
+ ["Depois de receber a carta, a senhora ",g("dirigiu-se")," imediatamente à Câmara Municipal."],
+ ["Ele tem o ",g("vício")," de verificar o telemóvel de cinco em cinco minutos."],
+ ["Não acredito em nada do que ele diz. É um verdadeiro ",g("mentiroso"),"."],
+ ["O apartamento é luminoso e espaçoso. ",g("Além disso"),", fica perto dos transportes públicos."],
+ ["",g("Por último"),", gostaria de agradecer a todos os que participaram neste projeto."]];
+gapEngine({root:"p-conto12",key:"conto12gap",sets:[{list:"k2",items:K2,score:"k2Score"}]});
+const R=[["Às vezes, é preferível dizer uma pequena mentira para não magoar alguém.","…dizer uma mentira piedosa."],["O meu avô era um homem muito duro e exigente, mas também muito justo.","O meu avô era um homem muito severo, mas também muito justo."],["A professora é muito exigente e cuidadosa na avaliação dos trabalhos.","A professora é muito rigorosa na avaliação dos trabalhos."],["A Ana é uma pessoa sincera, que nunca procura enganar os outros.","A Ana é uma pessoa honesta."],["O João está sempre a falar com orgulho das suas conquistas.","O João está sempre a gabar-se das suas conquistas."],["A minha filha tem um talento extraordinário para a música.","A minha filha é muito dotada para a música."],["A notícia da morte do seu melhor amigo causou-lhe uma grande tristeza.","…causou-lhe um grande desgosto."],["Depois de sair do banco, o senhor foi diretamente para a polícia.","…o senhor dirigiu-se à polícia."],["O Pedro não consegue deixar de olhar para o telemóvel a toda a hora.","O Pedro tem o vício de olhar para o telemóvel."],["Continuo a aguardar uma resposta da companhia aérea.","Continuo à espera de uma resposta da companhia aérea."],["Este medicamento deve ser tomado com bastante água, sem o mastigar.","Este medicamento deve ser engolido com bastante água."],["O médico recomendou-lhe tomar um medicamento em forma de pastilha antes de dormir.","…recomendou-lhe tomar um comprimido antes de dormir."],["Este chá tem um sabor parecido com o de frutos vermelhos.","Este chá sabe a frutos vermelhos."],["O apartamento é espaçoso e luminoso. Ainda por cima, fica perto do metro.","…Além disso, fica perto do metro."],["Para terminar, gostaria de agradecer a presença de todos.","Por último, gostaria de agradecer a presença de todos."],["O farmacêutico pediu ao cliente que voltasse à farmácia no dia seguinte.","O farmacêutico disse ao cliente: «Passe cá amanhã.»"],["Não existe nenhum medicamento capaz de acabar com o hábito de dizer mentiras.","…capaz de matar o vício de mentir."],["O meu pai ficou muito triste ao descobrir que eu lhe tinha mentido.","O meu pai teve um grande desgosto ao descobrir…"],["Na noite anterior ao dia de Natal, toda a família se reuniu em casa dos avós.","Na véspera de Natal, toda a família se reuniu em casa dos avós."],["Numa outra ocasião, podemos visitar esta cidade com mais calma.","Doutra vez, podemos visitar esta cidade com mais calma."]];
+document.getElementById("k3").innerHTML=R.map((r,i)=>`<div class="q"><span class="pt">${i+1}. ${esc(r[0])}</span><textarea class="tarea" id="k3t${i}" rows="2" lang="pt-PT" aria-label="Exercício 3, ${i+1}"></textarea><details><summary>Мой вариант</summary><p style="margin:6px 0 0" class="pt">${esc(r[1])}</p></details></div>`).join("");
+R.forEach((r,i)=>{const t=document.getElementById("k3t"+i);t.value=sv["r"+i]||"";t.addEventListener("input",()=>{sv["r"+i]=t.value;store.set("conto12",sv)})});
+/* detesta */
+const D=[["1. Um amigo oferece-lhe flores. Ela está feliz.","Ela adora que lhe ofereçam flores."],["2. Ela espera e o amigo chega a correr, atrasado.","Ela detesta que os amigos cheguem atrasados."],["3. Ela está ao computador e chegam muitos e-mails.","Irrita-a que lhe mandem muitos e-mails."],["4. Um amigo fala sem parar: «Blá, blá, blá…»","Aborrece-a que os amigos falem demasiado."],["5. Um amigo dá-lhe um presente.","Ela gosta que lhe deem presentes."],["6. No carro, os amigos fumam e ela está incomodada.","Ela detesta que fumem no carro."],["7. Ela toma café com um amigo que a ouve com atenção.","Agrada-lhe que os amigos a ouçam."],["8. O despertador toca às 7:00 e ela ainda quer dormir.","Ela não gosta que a acordem cedo."]];
+const sd=store.get("detesta12",{})||{};
+document.getElementById("dtList").innerHTML=D.map((d,i)=>`<div class="q"><span class="pt">${esc(d[0])}</span><textarea class="tarea" id="dt${i}" rows="2" lang="pt-PT" aria-label="Фраза ${i+1}"></textarea><details><summary>Мой вариант</summary><p style="margin:6px 0 0" class="pt">${esc(d[1])}</p></details></div>`).join("");
+D.forEach((d,i)=>{const t=document.getElementById("dt"+i);t.value=sd[i]||"";t.addEventListener("input",()=>{sd[i]=t.value;store.set("detesta12",sd)})});
 })();
 
 route();
