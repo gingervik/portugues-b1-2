@@ -526,6 +526,38 @@ footer{color:var(--muted);font-size:13px}
 <section data-view="pratica" hidden>
   <div><h2>Prática</h2><p class="lead">Упражнения из уроков в интерактивном виде.</p></div>
 
+  <article class="card" id="p-espero">
+    <span class="label">Aula 14 · Conjuntivo, revisão</span>
+    <h3>Espero que…</h3>
+    <p style="margin:0"><span class="pt" style="font-weight:400">Leia as frases e reaja usando conjuntivo, infinitivo pessoal ou indicativo.</span><br><span class="ru">Отреагируй на каждую фразу, потом сравни со своим вариантом.</span></p>
+    <div id="esList"></div>
+  </article>
+
+  <article class="card" id="p-personagens">
+    <span class="label">Aula 14 · Apanhado a dizer a verdade</span>
+    <h3>Imagina que conheces as personagens da história.</h3>
+    <p style="margin:0"><span class="pt" style="font-weight:400">Completa as frases com as tuas próprias ideias e justifica as tuas respostas.</span><br><span class="ru">Допиши фразы своими идеями и обоснуй.</span></p>
+    <div id="psList"></div>
+  </article>
+
+  <article class="card" id="p-reconstr">
+    <span class="label">Aula 14 · Apanhado a dizer a verdade</span>
+    <h3>Reconstrução da história a partir de imagens</h3>
+    <p class="ru" style="margin:0">На слайде 8 картинок. Здесь они описаны словами: расскажи, что происходит на каждой, используя выражения из Quizlet. Потом сравни с вариантом.</p>
+    <div id="rsList"></div>
+  </article>
+
+  <article class="card gapcard" id="p-comparacoes">
+    <span class="label">Aula 14</span>
+    <h3>Comparações</h3>
+    <p style="margin:0"><span class="pt" style="font-weight:400">1. Relacione os adjectivos com os substantivos.</span><br><span class="ru">Подбери к каждому прилагательному существительное. Каждое используется один раз.</span></p>
+    <ol class="hw-sent" id="cpList"></ol>
+    <div class="row"><button class="primary" id="cpCheck">Проверить</button><button id="cpReset">Сбросить</button><span class="score" id="cpScore"></span></div>
+    <p style="margin:0"><span class="pt" style="font-weight:400">2. Tente imaginar situações em que possa aplicar cada comparação e escreva frases que exemplifiquem o seu significado.</span><br><span class="ru">Придумай ситуацию для каждого сравнения и напиши фразу.</span></p>
+    <div class="hw-example" style="background:var(--ochre-soft);border-radius:8px;padding:8px 12px;font-size:14px">Ex.: Quando a Luísa tem de falar em público fica sempre corada como um tomate.</div>
+    <textarea id="cpText" class="tarea" rows="8" lang="pt-PT" aria-label="Мои фразы со сравнениями"></textarea>
+  </article>
+
   <article class="card gapcard" id="p-conto12">
     <span class="label">Aula 12 · Aula 13 · Apanhado a dizer a verdade</span>
     <h3>Exercícios sobre o conto</h3>
@@ -1116,7 +1148,9 @@ const LESSONS=[
  {n:12,date:"19.11.2026",topics:[["Presente do Conjuntivo com verbos/expressões de desejo, ordem, dúvida, etc. (prática)","Практика: сослагательное после глаголов желания, сомнения, чувства","#p-detesta"],["Apanhado a dizer a verdade","Работа с рассказом","#p-conto12"]],
   tasks:[["Os meus desejos para o Natal","#p-falar"],["O que é que ela detesta?","#p-detesta"],["Exercícios 1-3 sobre o conto","#p-conto12"]]},
  {n:13,date:"24.11.2026",topics:[["Apanhado a dizer a verdade: trabalho com o vocabulário do conto","Лексика рассказа (Quizlet)","#lexico"],["O Conjuntivo nos memes","Conjuntivo в мемах","#g-vida"],["Tempos verbais: revisão","Повторение времён","#hw-2611"]],
-  tasks:[["TPC para 26.11: tempos verbais, exercícios 1-3","#hw-2611"],["TPC para 01.12: recontar o conto","#hw-0112"]]}
+  tasks:[["TPC para 26.11: tempos verbais, exercícios 1-3","#hw-2611"],["TPC para 01.12: recontar o conto","#hw-0112"]]},
+ {n:14,date:"26.11.2026",topics:[["Conjuntivo, revisão","Повторение conjuntivo","#p-espero"],["Apanhado a dizer a verdade: reconstrução da história a partir de imagens","Восстановление истории по картинкам","#p-reconstr"],["Comparações: gordo como um pote…","Сравнения: толстый как бочка…","#p-comparacoes"]],
+  tasks:[["Espero que…","#p-espero"],["Imagina que conheces as personagens","#p-personagens"],["Reconstrução da história","#p-reconstr"],["Comparações","#p-comparacoes"]]}
 ];
 
 const EXPR=["É indispensável que","É importante que","Não é necessário que","É possível que","É essencial que","Não é fácil que","Não é provável que","É preciso que","É bom que","Acho importante que","Parece-me necessário que","Considero útil que"];
@@ -1240,7 +1274,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 
 /* ===== routing ===== */
 const VIEWS=["aulas","gramatica","lexico","textos","pratica","tpc"];
-const ANCHORS={"p-conto12":"pratica","p-detesta":"pratica","hw-0112":"tpc","hw-reconto":"tpc","hw-2611":"tpc","hw-t1":"tpc","hw-t2":"tpc","hw-t3":"tpc","t-portugal":"textos","hw-1911":"tpc","hw-conto":"tpc","hw-c1":"tpc","hw-c2":"tpc","hw-c3":"tpc","g-vida":"gramatica","p-indconj10":"pratica","p-imagens10":"pratica","hw-1711":"tpc","hw-decor":"tpc","p-quizlet":"pratica","p-verbos3":"pratica","g-desejo":"gramatica","hw-1211":"tpc","hw31":"tpc","hw32":"tpc","hw33":"tpc","p-frases":"pratica","hw-wtext":"tpc","hw-w1":"tpc","hw-w2":"tpc","hw-w3":"tpc","hw-w4":"tpc","hw-w5":"tpc","hw-aula8":"tpc","g-futuro":"gramatica","p-unir":"pratica","t-limpeza":"textos","p-traducao":"tpc","hw-0311":"tpc","hw-2910":"tpc","hw61":"tpc","hw62":"tpc","g-fatuais":"gramatica","hw-2710":"tpc","hw-2210":"tpc","hw11":"tpc","hw12":"tpc","hw13":"tpc","hw-p7":"tpc","g-conjuncoes":"gramatica","hw21":"tpc","hw22":"tpc","hw23":"tpc","g-impessoal":"gramatica","g-irregulares":"gramatica","g-infinitivo":"gramatica","t-entregas":"textos","p-completa":"pratica","p-conj":"pratica","p-inf":"pratica","p-reage":"pratica","p-perguntas":"pratica","p-falar":"pratica"};
+const ANCHORS={"p-espero":"pratica","p-personagens":"pratica","p-reconstr":"pratica","p-comparacoes":"pratica","p-conto12":"pratica","p-detesta":"pratica","hw-0112":"tpc","hw-reconto":"tpc","hw-2611":"tpc","hw-t1":"tpc","hw-t2":"tpc","hw-t3":"tpc","t-portugal":"textos","hw-1911":"tpc","hw-conto":"tpc","hw-c1":"tpc","hw-c2":"tpc","hw-c3":"tpc","g-vida":"gramatica","p-indconj10":"pratica","p-imagens10":"pratica","hw-1711":"tpc","hw-decor":"tpc","p-quizlet":"pratica","p-verbos3":"pratica","g-desejo":"gramatica","hw-1211":"tpc","hw31":"tpc","hw32":"tpc","hw33":"tpc","p-frases":"pratica","hw-wtext":"tpc","hw-w1":"tpc","hw-w2":"tpc","hw-w3":"tpc","hw-w4":"tpc","hw-w5":"tpc","hw-aula8":"tpc","g-futuro":"gramatica","p-unir":"pratica","t-limpeza":"textos","p-traducao":"tpc","hw-0311":"tpc","hw-2910":"tpc","hw61":"tpc","hw62":"tpc","g-fatuais":"gramatica","hw-2710":"tpc","hw-2210":"tpc","hw11":"tpc","hw12":"tpc","hw13":"tpc","hw-p7":"tpc","g-conjuncoes":"gramatica","hw21":"tpc","hw22":"tpc","hw23":"tpc","g-impessoal":"gramatica","g-irregulares":"gramatica","g-infinitivo":"gramatica","t-entregas":"textos","p-completa":"pratica","p-conj":"pratica","p-inf":"pratica","p-reage":"pratica","p-perguntas":"pratica","p-falar":"pratica"};
 function route(){
   const h=location.hash.slice(1);
   const view=VIEWS.includes(h)?h:(ANCHORS[h]||"aulas");
@@ -2340,6 +2374,59 @@ const D=[["1. Um amigo oferece-lhe flores. Ela está feliz.","Ela adora que lhe 
 const sd=store.get("detesta12",{})||{};
 document.getElementById("dtList").innerHTML=D.map((d,i)=>`<div class="q"><span class="pt">${esc(d[0])}</span><textarea class="tarea" id="dt${i}" rows="2" lang="pt-PT" aria-label="Фраза ${i+1}"></textarea><details><summary>Мой вариант</summary><p style="margin:6px 0 0" class="pt">${esc(d[1])}</p></details></div>`).join("");
 D.forEach((d,i)=>{const t=document.getElementById("dt"+i);t.value=sd[i]||"";t.addEventListener("input",()=>{sd[i]=t.value;store.set("detesta12",sd)})});
+})();
+
+/* ===== Aula 14 ===== */
+(function(){
+function openList(id,items,key,label){const sv=store.get(key,{})||{};const box=document.getElementById(id);
+  box.innerHTML=items.map((it,i)=>`<div class="q"><span class="pt">${esc(it[0])}</span>${it[1]?`<span class="ru">${esc(it[1])}</span>`:""}<textarea class="tarea" id="${id}${i}" rows="2" lang="pt-PT" aria-label="${esc(it[0])}"></textarea><details><summary>${label}</summary><p style="margin:6px 0 0"><span class="pt">${esc(it[2])}</span>${it[3]?`<br><span class="ru">${esc(it[3])}</span>`:""}</p></details></div>`).join("");
+  items.forEach((it,i)=>{const t=document.getElementById(id+i);t.value=sv[i]||"";t.addEventListener("input",()=>{sv[i]=t.value;store.set(key,sv)})});}
+openList("esList",[
+ ["Ontem, o Chico teve exame de Matemática.","","Espero que ele passe! / Acho que ele estudou bastante.","Надеюсь, он сдаст! / Думаю, он хорошо подготовился."],
+ ["Eles vão casar-se no próximo mês!","","Que bom! Espero que sejam muito felizes!","Как здорово! Надеюсь, они будут очень счастливы!"],
+ ["Parece que a D. Isaura teve um acidente de automóvel.","","Espero que ela esteja bem e que não seja nada grave.","Надеюсь, с ней всё в порядке и ничего серьёзного."],
+ ["Coitado do Jorge, está desempregado!","","Espero que ele encontre trabalho em breve. / É importante ele não desistir.","Надеюсь, он скоро найдёт работу. / Важно, чтобы он не опускал руки."],
+ ["O Vítor e a Marta foram ontem de carro para o Algarve com os filhos.","","Espero que aproveitem bem as férias.","Надеюсь, они хорошо отдохнут."],
+ ["Esta manhã, o Fernando não sabia onde tinha posto os documentos do carro.","","Espero que ele os encontre depressa! / É óbvio que ele é muito distraído.","Надеюсь, он их быстро найдёт! / Очевидно, что он очень рассеянный."],
+ ["Telefonei à São na semana passada e ela estava doente.","","Coitada! Espero que já esteja melhor.","Бедняжка! Надеюсь, ей уже лучше."],
+ ["Ele não sai de casa há mais de 6 meses!","","É preciso ele sair mais. / Tenho medo que ele esteja deprimido.","Ему нужно чаще выходить. / Боюсь, что у него депрессия."]],"espero14","Вариант");
+openList("psList",[
+ ["1. Não acho justo que o farmacêutico… / Acho justo que o farmacêutico…","","Não acho justo que o farmacêutico minta ao pai. / Acho justo que o farmacêutico dê uma lição ao Alcino.","Несправедливо, что аптекарь врёт отцу. / Справедливо, что аптекарь проучил Алсину."],
+ ["2. É possível que o Alcino…","","É possível que o Alcino deixe de mentir.","Возможно, Алсину перестанет врать."],
+ ["3. Duvido que o comprimido…","","Duvido que o comprimido funcione.","Сомневаюсь, что таблетка подействует."],
+ ["4. É natural que o pai…","","É natural que o pai fique triste.","Естественно, что отец расстроен."],
+ ["5. Embora o Alcino seja mentiroso,…","","Embora o Alcino seja mentiroso, tem muita imaginação.","Хотя Алсину лжец, у него богатое воображение. (здесь вторая часть в indicativo)"],
+ ["6. Mesmo que uma mentira seja piedosa,…","","Mesmo que uma mentira seja piedosa, é sempre uma mentira.","Даже ложь во благо остаётся ложью. (вторая часть в indicativo)"],
+ ["7. É fundamental que as crianças…","","É fundamental que as crianças digam a verdade.","Очень важно, чтобы дети говорили правду."],
+ ["8. Duvido que um mentiroso compulsivo…","","Duvido que um mentiroso compulsivo mude.","Сомневаюсь, что патологический лжец изменится."],
+ ["9. É pouco provável que um comprimido milagroso…","","É pouco provável que um comprimido milagroso exista.","Маловероятно, что чудо-таблетка существует."],
+ ["10. Fico indignada quando alguém me mente e ainda espera que eu…","","Fico indignada quando alguém me mente e ainda espera que eu acredite.","Меня возмущает, когда кто-то врёт и ещё ждёт, что я поверю."]],"personagens14","Вариант");
+openList("rsList",[
+ ["1. O Alcino conta aos amigos que viu a Virgem Maria a fazer filhoses.","","O Alcino era um mentiroso compulsivo. Contava aos amigos que, numa véspera de Natal, viu a Virgem Maria a fazer filhoses na cozinha.",""],
+ ["2. Ele fala de uma gruta com chineses carecas.","","Doutra vez, disse que foi a um safari no Chade e encontrou chineses carecas numa gruta.",""],
+ ["3. Ele come páginas de um livro na biblioteca.","","Também se gabava de ter ficado fechado na biblioteca do pai e de ter comido páginas da enciclopédia.",""],
+ ["4. O pai, de uniforme, está triste com o filho.","","O pai era um homem honesto, rigoroso e severo. Tinha um grande desgosto no filho.",""],
+ ["5. O pai fala com o farmacêutico.","","O pai dirigiu-se à farmácia e perguntou se havia um medicamento para matar o vício de mentir. O farmacêutico disse: «Passe cá amanhã com o rapaz.»",""],
+ ["6. O farmacêutico mostra um comprimido ao rapaz.","","No dia seguinte, o pai e o filho estavam na farmácia à espera do comprimido.",""],
+ ["7. O rapaz toma o comprimido com um copo de água.","","O rapaz engoliu o comprimido com bastante água.",""],
+ ["8. O rapaz reclama e o farmacêutico sorri.","","O Alcino virou-se para o farmacêutico: «Não sinto nada! Além disso, este comprimido sabia a estrume!» «Já começas a falar verdade!»",""]],"reconstr14","Вариант");
+/* comparações */
+const ADJ=["gordo como","surdo como","vaidoso como","branco como","fresco como","lento como","corado como","fiel como","esperto como","magro como","são como","forte como","pesado como","teimoso como"];
+const NOUN=["um pavão","um tomate","um touro","uma porta","um espeto","uma lesma","um burro","um pote","um cão","a cal","chumbo","uma alface","uma raposa","um pêro"];
+const LET="abcdefghijlmno".split("");
+const KEY=[7,3,0,9,11,5,1,8,12,4,13,2,10,6];
+const RU=["толстый как бочка","глухой как пень","тщеславный как павлин","белый как мел","свежий как огурчик","медленный как улитка","красный как помидор","верный как собака","хитрый как лиса","худой как щепка","здоров как бык","сильный как бык","тяжёлый как свинец","упрямый как осёл"];
+const sv=store.get("comp14",{})||{};const ol=document.getElementById("cpList");
+ol.innerHTML=ADJ.map((a,i)=>`<li><span class="n">${i+1}.</span><div class="hw-line"><span class="pt">${a}</span> <select id="cp${i}" aria-label="${a}"><option value="">…</option>${NOUN.map((n,j)=>`<option value="${j}">${LET[j]}) ${esc(n)}</option>`).join("")}</select><span class="hfb" id="cp${i}f"></span></div></li>`).join("");
+ADJ.forEach((a,i)=>{const s=document.getElementById("cp"+i);s.value=sv[i]??"";s.addEventListener("change",()=>{sv[i]=s.value;store.set("comp14",sv);s.classList.remove("ok","bad");document.getElementById("cp"+i+"f").innerHTML=""})});
+function check(){let ok=0;ADJ.forEach((a,i)=>{const s=document.getElementById("cp"+i),f=document.getElementById("cp"+i+"f");s.classList.remove("ok","bad");if(s.value===""){f.className="hfb";f.innerHTML="";return}
+  if(+s.value===KEY[i]){ok++;s.classList.add("ok");f.className="hfb ok";f.innerHTML=`<span class="ru">${RU[i]}</span>`}
+  else{s.classList.add("bad");f.className="hfb bad";f.innerHTML=`Не то, попробуй ещё. <button class="ghost" type="button" data-cpr="${i}">показать ответ</button>`}});
+  document.getElementById("cpScore").textContent=ok+" / "+ADJ.length;}
+document.getElementById("cpCheck").addEventListener("click",check);
+ol.addEventListener("click",e=>{const g=e.target.closest("[data-cpr]");if(!g)return;const i=+g.dataset.cpr,f=document.getElementById("cp"+i+"f");f.className="hfb near";f.innerHTML=`Ответ: <span class="ans">${ADJ[i]} ${esc(NOUN[KEY[i]])}</span> <span class="ru">(${RU[i]})</span>`});
+document.getElementById("cpReset").addEventListener("click",()=>{ADJ.forEach((a,i)=>{sv[i]="";const s=document.getElementById("cp"+i);s.value="";s.classList.remove("ok","bad");document.getElementById("cp"+i+"f").innerHTML=""});store.set("comp14",{});document.getElementById("cpScore").textContent=""});
+const t=document.getElementById("cpText");t.value=sv.text||"";t.addEventListener("input",()=>{sv.text=t.value;store.set("comp14",sv)});
 })();
 
 route();
